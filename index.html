@@ -59,7 +59,6 @@
   #page-recommend .hero img{object-position:38% center}
   @media (max-width:640px){
     #page-recommend .hero img{aspect-ratio:4/5.4}
-    #page-recommend .hero-panel{background:linear-gradient(180deg,transparent 26%,rgba(10,18,6,.88) 58%)}
   }
   @media (max-width:760px){
     .header-in{gap:6px;padding:8px 12px}
@@ -85,7 +84,7 @@
     border-radius:10px;border:2px solid rgba(0,0,0,.4);font-weight:800;text-decoration:none;
     box-shadow:0 4px 0 rgba(0,0,0,.35);font-size:.95rem}
   .btn:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.35)}
-  .btn-grass{background:var(--grass);color:#fff}
+  .btn-grass{background:var(--grass-d);color:#fff}
   .btn-enchant{background:#6d28d9;color:#fff}
   .btn-ghost{background:var(--surface);color:var(--ink);border-color:var(--line)}
   @media (prefers-color-scheme:dark){.btn-grass{color:#10160c}}
@@ -120,12 +119,12 @@
 
   .hero{position:relative;border-radius:20px;overflow:hidden;border:2px solid rgba(0,0,0,.35);box-shadow:var(--shadow)}
   .hero img{width:100%;aspect-ratio:16/8.2;object-fit:cover}
-  .hero-panel{position:absolute;inset:auto 0 0 0;padding:20px 22px;color:#fff;
-    background:linear-gradient(180deg,transparent,rgba(10,18,6,.85) 45%)}
-  .hero-panel h1{margin:0 0 6px;font-size:clamp(1.45rem,4.6vw,2.5rem);line-height:1.35;text-shadow:0 2px 0 rgba(0,0,0,.45)}
-  .hero-panel p{margin:0 0 14px;max-width:38em;font-size:.95rem}
+  .hero-panel{position:absolute;inset:auto 0 0 0;padding:76px 22px 22px;color:#fff;
+    background:linear-gradient(180deg,rgba(8,16,5,0) 0,rgba(8,16,5,.8) 58px,rgba(8,16,5,.93) 124px,rgba(8,16,5,.96) 100%)}
+  .hero-panel h1{margin:0 0 6px;font-size:clamp(1.45rem,4.6vw,2.5rem);line-height:1.35;text-shadow:0 2px 3px rgba(0,0,0,.65)}
+  .hero-panel p{margin:0 0 14px;max-width:38em;font-size:.95rem;font-weight:500;text-shadow:0 1px 3px rgba(0,0,0,.7)}
   .hero-cta{display:flex;gap:10px;flex-wrap:wrap}
-  @media (max-width:640px){.hero img{aspect-ratio:4/4.4}.hero-panel{padding:16px}}
+  @media (max-width:640px){.hero img{aspect-ratio:4/4.4}.hero-panel{padding:68px 16px 18px}}
 
   .mod-card{overflow:hidden;display:flex;flex-direction:column}
   .mod-card .thumb{aspect-ratio:16/9;object-fit:cover;width:100%}
