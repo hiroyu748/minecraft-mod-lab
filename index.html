@@ -7,6 +7,7 @@
 <meta name="description" content="マイクラmod研究所は、公開中の自作Minecraft mod 6作（Enchant Customize、Ultimate Tools、Smart Compass、Smart Commands、Smart Soul、SmartEXP）の公式紹介、おすすめmod紹介、CurseForgeの導入方法をまとめたサイトです。" />
 <link rel="icon" href="data:," />
 <title>マイクラmod研究所｜自作mod公式紹介とCurseForge導入方法</title>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="b6303dc8-e3b5-4641-a1ff-852bc2e9203a"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=M+PLUS+1p:wght@400;500;700;800&display=swap" rel="stylesheet" />
@@ -2043,6 +2044,7 @@
       <p>本サイトで紹介するmodはMinecraft公式のものではありません。導入・使用は自己責任でお願いします。</p>
       <p>掲載情報は確認時点のものです。大事なワールドは、modの導入前にバックアップしてください。</p>
       <p>本サイトはMinecraftの公式サイトではありません。MinecraftはMojang Studiosの商標です。</p>
+      <p>本サイトでは、閲覧状況の把握のためUmami Cloudによるアクセス解析を利用しています。Cookieは使用せず、個人を特定する情報は収集しません。</p>
       <p lang="en">Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.</p>
     </div>
   </div>
@@ -2169,6 +2171,63 @@
   });
   window.addEventListener("hashchange", function(){ show(location.hash.replace("#",""), false); });
   show(location.hash.replace("#","") || "top", false);
+})();
+</script>
+<script>
+(function(){
+  // Umami custom events. Pageviews (including hash changes) are recorded
+  // automatically by the Umami script, so only custom events are sent here.
+  // No personal data is included; event names are fixed strings / URL slugs.
+  var queue = [];
+  var timer = null;
+  var tries = 0;
+  function flush(){
+    if (!(window.umami && typeof window.umami.track === "function")) return false;
+    while (queue.length) window.umami.track(queue.shift());
+    return true;
+  }
+  function trackEvent(name){
+    queue.push(name);
+    if (flush() || timer) return;
+    timer = setInterval(function(){
+      tries++;
+      if (flush() || tries >= 40){ clearInterval(timer); timer = null; queue.length = 0; }
+    }, 250);
+  }
+
+  // Recommended-mod article views: once per visit each.
+  var articles = {
+    "article-sophisticated": "recommend-view-sophisticated-backpacks",
+    "article-journeymap": "recommend-view-journeymap",
+    "article-rei": "recommend-view-roughly-enough-items",
+    "article-fabric-api": "recommend-view-fabric-api",
+    "article-mod-menu": "recommend-view-mod-menu"
+  };
+  if ("IntersectionObserver" in window){
+    var seen = {};
+    var observer = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        var id = entry.target.id;
+        if (entry.isIntersecting && !seen[id]){
+          seen[id] = true;
+          observer.unobserve(entry.target);
+          trackEvent(articles[id]);
+        }
+      });
+    }, { rootMargin: "0px 0px -40% 0px", threshold: 0 });
+    Object.keys(articles).forEach(function(id){
+      var el = document.getElementById(id);
+      if (el) observer.observe(el);
+    });
+  }
+
+  // CurseForge link clicks, per mod slug.
+  document.addEventListener("click", function(e){
+    var link = e.target.closest ? e.target.closest('a[href*="curseforge.com/minecraft/mc-mods/"]') : null;
+    if (!link) return;
+    var match = link.href.match(/curseforge\.com\/minecraft\/mc-mods\/([a-z0-9-]+)/i);
+    if (match) trackEvent("curseforge-click-" + match[1].toLowerCase());
+  });
 })();
 </script>
 </body>
