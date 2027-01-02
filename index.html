@@ -211,6 +211,8 @@
   .callout.info{background:var(--enchant-bg);border-color:var(--enchant)}
   .callout h3{margin:0 0 4px;font-size:1rem}
   .callout p{margin:0;font-size:.92rem}
+.callout ul{margin:6px 0 0;padding-left:1.25em;font-size:.92rem}
+#article-mod-loader{scroll-margin-top:130px}
 
   .loader-card{padding:18px}
   .loader-card h3{margin:0 0 6px;font-size:1.1rem}
@@ -534,6 +536,28 @@
     <div class="card loader-card"><h3>Forge</h3><p>歴史が長く、対応modの蓄積が多いローダー。古いバージョン向けのmodで選ぶ場面が多くあります。</p></div>
   </div>
   <p style="color:var(--sub);font-size:.92rem">ローダーは「どれが一番」ではなく、<b>入れたいmodが対応しているもの</b>を選ぶのが基本です。同じmodでもローダーごとに別ファイルが配布されていることがあります。</p>
+
+<article id="article-mod-loader" aria-label="modローダーで遊ぶ魅力">
+    <h2 class="sec">おまけ：modローダーで遊ぶ魅力</h2>
+    <p style="color:var(--sub);max-width:46em">Minecraft公式版（バニラ）は、そのままで十分楽しいゲームです。modローダーは、その楽しさを置き換えるものではなく、遊び方の選択肢を足すための土台です。気になるmodを見つけたときや、自分の遊び方に合わせて少し調整したいときに、選択肢の一つとして知っておくと便利です。</p>
+
+    <div class="grid grid-3">
+      <div class="card loader-card"><h3>遊び方が広がる</h3><p>新しいディメンションやボス、便利な道具、見た目や操作の調整まで、modによって遊び方が広がります。サバイバル、建築、探索など、好きな遊び方を伸ばすmodを選べます。</p></div>
+      <div class="card loader-card"><h3>バージョンを固定して長く遊べる</h3><p>遊ぶMinecraftバージョンを固定すれば、公式アップデートの仕様変更の影響を受けにくく、作った装置やワールド、慣れたmod構成を長く使い続けられます。新しい要素を楽しみたいときは、別プロファイルで最新版を遊ぶ、という分け方もできます。</p></div>
+      <div class="card loader-card"><h3>好みに合わせて選べる</h3><p>軽量化や情報表示などの便利機能だけを入れることも、大型modで世界を大きく変えることもできます。公式版に近い感覚のまま少しだけ快適にすることも、入れる・入れないを自分で選べるのが魅力です。</p></div>
+    </div>
+
+    <p style="color:var(--sub);font-size:.92rem"><b style="color:var(--ink)">3つのローダーの違い（ざっくり）</b>　Fabricは軽量で、軽量化・便利系のmodが多い傾向があります。NeoForgeはForgeから派生し、大規模な追加系modでも採用が進んでいます。Forgeは歴史が長く、対応modの蓄積が多いのが特長です。どれが上というより、入れたいmodが対応しているローダーを選ぶのが基本です。</p>
+
+    <div class="callout warn">
+      <h3>注意点も少しだけ</h3>
+      <ul>
+        <li>ローダーとMinecraftバージョンの組み合わせが合わないmodは起動しません。ダウンロード前に、公式ページで対応表記を確認しましょう。</li>
+        <li>modの追加・削除やバージョン変更の前には、ワールドデータのバックアップを取りましょう。</li>
+        <li>マルチプレイでは、サーバー側と参加者側で同じmod構成が必要な場合があります。参加前にサーバーの案内を確認しましょう。</li>
+      </ul>
+    </div>
+  </article>
 
   <h2 class="sec">前提modの確認方法</h2>
   <ul class="check-list">
@@ -2356,7 +2380,8 @@
     "article-rei": "recommend-view-roughly-enough-items",
     "article-fabric-api": "recommend-view-fabric-api",
     "article-mod-menu": "recommend-view-mod-menu",
-    "article-twilight-forest": "recommend-view-twilight-forest"
+    "article-twilight-forest": "recommend-view-twilight-forest",
+    "article-mod-loader": "guide-view-mod-loader"
   };
   if ("IntersectionObserver" in window){
     var seen = {};
